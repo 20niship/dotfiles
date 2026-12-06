@@ -87,7 +87,7 @@ UNIT_EOF
   fi
 }
 register_daemon auto-rename-tabs
-register_daemon auto-approve
+register_daemon ai-agent-monitoring
 register_daemon sidebar-icons
 
 # tmux plugin manager (tpm) を必要に応じてインストール
