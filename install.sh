@@ -18,10 +18,20 @@ ln -s $DOTFILES_DIR/init.vim ~/.config/nvim/init.vim
 mkdir -p ~/.config/herdr
 rm -f ~/.config/herdr/config.toml
 ln -s $DOTFILES_DIR/herdr/config.toml ~/.config/herdr/config.toml
+# 質問(許可/プラン承認)中は background agent 待ちより blocked(赤) を優先する検出ルール
+mkdir -p ~/.config/herdr/agent-detection
+rm -f ~/.config/herdr/agent-detection/claude.toml
+ln -s $DOTFILES_DIR/herdr/agent-detection/claude.toml ~/.config/herdr/agent-detection/claude.toml
 
 # herdr サーバーが起動中なら設定を自動反映する
 if command -v herdr >/dev/null 2>&1 && herdr status server >/dev/null 2>&1; then
   herdr server reload-config >/dev/null 2>&1
+fi
+
+# herdr 再起動/PC再起動後に claude/codex のセッションを自動復元するため、公式integrationを入れる
+if command -v herdr >/dev/null 2>&1; then
+  herdr integration install claude >/dev/null 2>&1
+  herdr integration install codex >/dev/null 2>&1
 fi
 
 # herdr の常駐スクリプトを登録する (macOS: LaunchAgent / Linux: systemd --user)
@@ -78,6 +88,7 @@ UNIT_EOF
 }
 register_daemon auto-rename-tabs
 register_daemon auto-approve
+register_daemon sidebar-icons
 
 # tmux plugin manager (tpm) を必要に応じてインストール
 if [ ! -d ~/.tmux/plugins/tpm ]; then
