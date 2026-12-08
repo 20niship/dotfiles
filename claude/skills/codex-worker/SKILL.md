@@ -1,6 +1,6 @@
 ---
-name: codex-delegate
-description: ユーザーが明示的に「Codex連携して」「Codexに実装を任せて」「実装はCodexで」「max連携」などと依頼した時、または /codex-delegate で呼ばれた時のみ使う。実装をCodex CLI(codex exec)へ委譲してClaudeのトークンを節約するモード。ユーザーの明示依頼なしに自己判断で使わない・提案も一言確認してからにする。
+name: codex-worker
+description: ユーザーが明示的に「Codex連携して」「Codexに実装を任せて」「実装はCodexで」「max連携」などと依頼した時、または /codex-worker で呼ばれた時のみ使う。実装をCodex CLI(codex exec)へ委譲してClaudeのトークンを節約するモード。ユーザーの明示依頼なしに自己判断で使わない・提案も一言確認してからにする。
 ---
 
 # Codex委譲モード
@@ -23,7 +23,7 @@ Claudeは設計・仕様確定・レビュー・動作確認、Codexは実装(�
    - 完了条件(通すべきテスト・lint コマンド)
    - 「git commit/push はしない」「rm は /bin/rm を使う」「コメント・出力は日本語」
    - 最終メッセージは「変更ファイル一覧 / 実行したコマンドと結果 / 未解決点」だけに絞る
-3. **実行**: `bash ~/.claude/skills/codex-delegate/scripts/run.sh <プロンプトファイル>`
+3. **実行**: `bash ~/.claude/skills/codex-worker/scripts/run.sh <プロンプトファイル>`
    - 長時間かかりそうなら Bash の `run_in_background` を使う。
    - 追加修正は `run.sh --resume <追修正プロンプト>`(直前のCodexセッションを継続)。
 4. **レビュー(Claude)**: 返ってきた要約と `git diff` を自分で読む。Codexの「完了」報告を鵜呑みにせず、テストを自分でも実行して確認。問題があれば `--resume` で差し戻す(2往復で直らなければClaude自身が直す)。

@@ -16,7 +16,7 @@ if [ "$resume" = 0 ] && [ -n "$(git status --porcelain)" ]; then
   echo "警告: 作業ツリーがcleanではありません。Codexの変更と混ざります。" >&2
 fi
 
-out="$(mktemp -t codex-delegate.XXXXXX)"
+out="$(mktemp -t codex-worker.XXXXXX)"
 log="$out.log"
 
 if [ "$resume" = 1 ]; then
