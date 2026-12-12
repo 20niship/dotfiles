@@ -47,7 +47,8 @@ rows = [
 
 [ui.sidebar.agents.rows_by_agent]
 claude = [["state_icon", { token = "$agent_icon", fg = "#ffb86c", bold = true }, "tab"], [{ token = "$task_title", fg = "#cdd6f4" }]]
-codex = [["state_icon", { token = "$agent_icon", fg = "#8be9fd", bold = true }, "tab"], [{ token = "$task_title", fg = "#cdd6f4" }]]
+# codex worker は 1 行に圧縮(状態・アイコン・作業タイトルのみ)
+codex = [["state_icon", { token = "$agent_icon", fg = "#8be9fd", bold = true }, { token = "$task_title", fg = "#cdd6f4" }]]
 
 [ui.sidebar.spaces]
 # 上の machines 欄も省略せず、名前を1行で表示する
